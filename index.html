@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="img/mark.png">
-<title>Redwing · Summer 2027 Recruiting</title>
+<title>Redwing · Summer 2027 Recruiting (Copy) (Copy)</title>
 <meta name="description" content="Redwing: door-to-door pest control sales for Insight Pest Control under Vantage Marketing. Now recruiting for summer 2027 in Nanaimo, BC and Toronto, ON.">
 <meta property="og:title" content="Redwing · Now recruiting for Summer 2027">
 <meta property="og:description" content="Apply for Nanaimo or Toronto.">
@@ -16,29 +16,30 @@
 /* Layout concept: an ink-on-paper print. Cream rice-paper ground, sumi-black type and panels,
    and a single vermilion "rising sun" as the only accent, taken from the Redwing logo. */
 :root {
-  --paper: #ffffff;
-  --paper-2: #fdf5ec;
-  --paper-3: #f3e6d6;
-  --ink: #0e0e0e;
-  --ink-2: #1a1a1a;
-  --ink-3: #2a2a2a;
-  --line: rgba(14,14,14,.12);
-  --line-strong: rgba(14,14,14,.24);
-  --text: #0e0e0e;
-  --mute: #555150;
-  --dim: #8a8580;
-  --sun: #d60f0c;
-  --sun-deep: #b00c0a;
-  --sun-soft: rgba(214,15,12,.14);
-  --on-ink: #fff4e8;
-  --on-ink-mute: #a8a29b;
+  /* Inverted: sumi-black ground, cream panels as the contrast accent */
+  --paper: #2b2a29;
+  --paper-2: #353331;
+  --paper-3: #403d3a;
+  --ink: #fff4e8;
+  --ink-2: #f3e6d6;
+  --ink-3: #e3d2bd;
+  --line: rgba(255,244,232,.14);
+  --line-strong: rgba(255,244,232,.26);
+  --text: #fff4e8;
+  --mute: #c9c2ba;
+  --dim: #9d978f;
+  --sun: #e0140f;
+  --sun-deep: #ff4a3a;
+  --sun-soft: rgba(224,20,15,.18);
+  --on-ink: #0e0e0e;
+  --on-ink-mute: #5a5551;
   --grad: linear-gradient(100deg, #b00c0a 0%, #d60f0c 55%, #e83a2a 100%);
   --f-display: "Geist", "Helvetica Neue", Arial, sans-serif;
   --f-serif: var(--f-display);
   --f-body: "Geist", "Helvetica Neue", Arial, sans-serif;
   --f-mono: var(--f-body);
   --ease: cubic-bezier(.2,.8,.2,1);
-  color-scheme: light;
+  color-scheme: dark;
 }
 *,*::before,*::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -391,6 +392,110 @@ html { scroll-padding-top: 88px; }
 .at .inp { padding-left: 34px; }
 .season .consent { padding: 14px 16px; border-radius: 10px; background: var(--paper-2); border: 1px solid var(--line); color: var(--text) !important; }
 .season .consent b { font-weight: 700; }
+
+/* ===== Tap-through form ===== */
+.quiz .q { border: 0; padding: 0; margin: 0; min-width: 0; }
+.quiz .q.is-on { animation: fadeUp .45s var(--ease) both; }
+.q-title { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: -.025em; line-height: 1.1; padding: 0; }
+.q-sub { color: var(--mute); font-size: 14px; margin-top: 6px; }
+.opts { display: grid; gap: 10px; margin-top: 20px; }
+.opt { position: relative; display: block; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.opt span { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 18px 60px 18px 20px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--paper-2); transition: border-color .2s, background .2s, transform .15s; }
+.opt span::after { content: ""; position: absolute; right: 20px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 1.5px solid var(--line-strong); transition: background .2s, border-color .2s, box-shadow .2s; }
+.opt b { font-size: 17px; font-weight: 600; }
+.opt small { font-size: 13px; color: var(--mute); }
+.opt:hover span { border-color: var(--ink); }
+.opt:active span { transform: scale(.99); }
+.opt input:checked + span { border-color: var(--sun); background: var(--sun-soft); }
+.opt input:checked + span::after { background: var(--sun); border-color: var(--sun); box-shadow: inset 0 0 0 5px var(--paper-2); }
+.opt input:focus-visible + span { outline: 2px solid var(--sun); outline-offset: 3px; }
+.q-fields { margin-top: 20px; }
+.q-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; min-height: 28px; }
+.q-back { background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--mute); font-size: 14px; }
+.q-back:hover { color: var(--text); }
+.q-count { margin-left: auto; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.fine { margin-top: 14px; font-size: 12px; color: var(--dim); text-align: center; }
+.bar i { transition: width .5s var(--ease); }
+
+/* ===== Dark-theme overrides ===== */
+.grain { mix-blend-mode: screen; opacity: .06; }
+.nav.scrolled { background: rgba(43,42,41,.9); }
+.brush { background: radial-gradient(60% 80% at 20% 100%, rgba(224,20,15,.10), transparent 70%), radial-gradient(50% 70% at 80% 100%, rgba(255,244,232,.04), transparent 70%); }
+.pill { background: rgba(255,244,232,.04); }
+.poster { border-color: rgba(255,244,232,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.85); }
+.poster::after { box-shadow: inset 0 0 0 10px #fff; }
+.card { box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+.c-foot { border-top-color: rgba(14,14,14,.14); }
+.btn-primary { box-shadow: 0 10px 30px -12px rgba(224,20,15,.7); }
+.btn-primary:hover { background: #c20f0b; box-shadow: 0 16px 40px -10px rgba(224,20,15,.8); }
+/* team stays dark */
+.team { background: var(--paper-2); color: var(--text); border-block: 1px solid var(--line); }
+.team .eyebrow, .team .lede, .team .note { color: var(--mute); }
+.slab { background: #1f1d1b; }
+.slab figcaption span { color: var(--mute); }
+/* life tiles */
+.t-crew, .t-crew figcaption b { color: #0e0e0e; }
+.t-crew .ph-note { color: #85807a; border-color: rgba(14,14,14,.24); }
+.t-sun .art-ph::after { background: radial-gradient(50% 60% at 30% 50%, #0e0e0e 60%, transparent 62%), radial-gradient(40% 50% at 75% 60%, #0e0e0e 60%, transparent 62%); }
+.t-peak .ph-note { border-color: rgba(14,14,14,.25); }
+.t-peak figcaption span { color: var(--sun); }
+/* application form */
+.console { background: var(--paper); box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+.inp, .chip span { background: var(--paper-2); }
+select.inp { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none' stroke='%23fff4e8' stroke-width='1.6' stroke-linecap='round'><path d='M1 1l6 6 6-6'/></svg>"); }
+.inp:focus { box-shadow: 0 0 0 3px rgba(255,244,232,.12); }
+.chip input:checked + span { color: var(--on-ink); }
+.consent input { accent-color: var(--sun); }
+.form-error { background: rgba(224,20,15,.14); }
+/* footer stays dark */
+footer { background: #232221; color: var(--mute); border-top: 1px solid var(--line); }
+.foot-name { color: var(--text); }
+
+/* ===== Palette: flat colour blocks =====
+   charcoal #2b2a29 · warm grey #3b3633 · brick #5a1f1a · cream #fff4e8 · sun #e0140f */
+.brush { display: none; }
+.hero, #proof, #faq { background: #2b2a29; }
+.s2 { background: #3b3633; border-color: #3b3633; }
+.s3 { background: #5a1f1a; border-color: #5a1f1a; }
+.s3 .n { color: #fff4e8; }
+.s3 .tag, .s3 .l { color: #e8c2bb; }
+.team { background: #3b3633; border: 0; }
+.team .eyebrow, .team .lede, .team .note, .slab figcaption span { color: #d3c8bd; }
+.slab { background: #4a4440; border-color: rgba(255,244,232,.1); }
+#why, #offices { background: #2b2a29; }
+#why .perk .ic { background: #5a1f1a; }
+.city.b { background: #3b3633; border-color: #3b3633; }
+#life { background: #5a1f1a; }
+#life .eyebrow, #life .lede { color: #e8c2bb; }
+#life .eyebrow::before { background: #fff4e8; }
+.tile { border-color: rgba(255,244,232,.08); }
+.t-fuel { background: #3b3633; }
+.t-fuel .art-ph { background: radial-gradient(circle at 75% 30%, var(--sun) 0 16%, transparent 16.5%), #3b3633; }
+.apply { background: #3b3633; border-top: 0; }
+.apply .lede, .checks li { color: #d3c8bd; }
+.console { background: #2b2a29; border-color: rgba(255,244,232,.1); }
+
+/* ===== Soften the big light panels ===== */
+.s1 { background: #4a4440; border-color: #4a4440; color: #fff4e8; }
+.s1 .l, .s1 .tag { color: #d3c8bd; }
+.city.a { background: #4a4440; border-color: #4a4440; color: #fff4e8; }
+.city.a p { color: #d3c8bd; }
+.card { background: #3b3633; color: #fff4e8; border: 1px solid rgba(255,244,232,.14); }
+.c-top, .c-cap, .c-foot { color: #c9c2ba; }
+.c-foot b { color: #fff4e8; }
+.c-foot { border-top-color: rgba(255,244,232,.14); }
+.marquee { background: #5a1f1a; color: #fff4e8; }
+.track span { color: #e8c2bb; }
+.track span:nth-child(3n) { color: #fff4e8; }
+.track span::after { background: #fff4e8; opacity: .7; }
+.t-crew, .t-crew figcaption b { background: #4a4440; color: #fff4e8; }
+.t-crew figcaption b { background: none; }
+.t-crew .art-ph { background-color: #4a4440; }
+.t-crew::after { background: linear-gradient(to top, #4a4440 18%, rgba(74,68,64,0) 55%); }
+.t-crew .ph-note { color: #c9c2ba; border-color: rgba(255,244,232,.3); }
+.t-crew figcaption span { color: #ff8a7d; }
+.faq summary i { border-color: var(--ink-3); }
 </style>
 </head>
 <body>
@@ -592,50 +697,58 @@ html { scroll-padding-top: 88px; }
     </div>
     <div class="console rv" style="--d:.1s" id="apply-form-wrap">
       <div class="c-head"><span>Application · Summer 2027</span><span>Redwing × Vantage Marketing</span></div>
-      <div class="bar"><i></i></div>
+      <div class="bar"><i id="apply-bar" style="width:25%"></i></div>
       <h3 id="apply-title">Tell us about you.</h3>
-      <p id="apply-intro">Takes under a minute. Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+      <p id="apply-intro">Three quick taps, then tell us where to reach you.</p>
 
-      <form class="app-form" id="app-form" name="application" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="apply-title">
+      <form class="app-form quiz" id="app-form" name="application" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="apply-title">
         <input type="hidden" name="form-name" value="application">
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <input type="hidden" name="referral_link" id="f-ref">
+        <input type="hidden" name="email" id="f-email">
+        <input type="hidden" name="phone" id="f-phone">
+        <input type="hidden" name="consent" value="yes">
 
-        <div class="field"><label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label><input class="inp" id="f-name" name="name" autocomplete="name" required><span class="msg">Enter your name.</span></div>
-
-        <fieldset class="field" id="f-contact" data-oneof="email phone">
-          <legend class="lab">How can we reach you? <span class="req" aria-hidden="true">*</span> <em>Email or phone, whichever you prefer.</em></legend>
-          <div class="grid2">
-            <div class="sub"><label for="f-email">Email</label><input class="inp" id="f-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
-            <div class="sub"><label for="f-phone">Phone</label><input class="inp" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\-\s.]{7,}"></div>
-          </div>
-          <span class="msg" id="contact-msg">Add an email or a phone number.</span>
-        </fieldset>
-
-        <div class="field"><label for="f-social">Social media <em>(optional)</em></label>
-          <div class="at"><span aria-hidden="true">@</span><input class="inp" id="f-social" name="social_handle" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle"></div>
-        </div>
-
-        <fieldset class="field">
-          <legend class="lab">Preferred office <em>(optional)</em></legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="office" value="Nanaimo, BC"><span>Nanaimo, BC</span></label>
-            <label class="chip"><input type="radio" name="office" value="Toronto, ON"><span>Toronto, ON</span></label>
-            <label class="chip"><input type="radio" name="office" value="Either"><span>Either</span></label>
+        <fieldset class="q is-on">
+          <legend class="q-title">Which office do you want?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="office" value="Nanaimo, BC"><span><b>Nanaimo, BC</b><small>Proven office, year two</small></span></label>
+            <label class="opt"><input type="radio" name="office" value="Toronto, ON"><span><b>Toronto, ON</b><small>Founding team, opening 2027</small></span></label>
+            <label class="opt"><input type="radio" name="office" value="Either"><span><b>Either works</b><small>Wherever I fit best</small></span></label>
           </div>
         </fieldset>
 
-        <div class="field season">
-          <label class="consent"><input type="checkbox" id="f-season" name="season_acknowledged" value="yes" required><span><b>I understand the season runs May to September</b>, with some flexibility on start and end dates. <span class="req" aria-hidden="true">*</span></span></label>
-          <span class="msg">Please confirm the season dates.</span>
-        </div>
-        <div class="field">
-          <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>I agree to be contacted by Redwing about this application. <span class="req" aria-hidden="true">*</span></span></label>
-          <span class="msg">Please agree so we can contact you.</span>
-        </div>
+        <fieldset class="q" hidden>
+          <legend class="q-title">Have you sold before?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="experience" value="Never"><span><b>Never</b><small>Most of our top rookies hadn't either</small></span></label>
+            <label class="opt"><input type="radio" name="experience" value="A little"><span><b>A little</b><small>Retail, a side hustle, that kind of thing</small></span></label>
+            <label class="opt"><input type="radio" name="experience" value="Yes"><span><b>Yes</b><small>I've done real sales before</small></span></label>
+          </div>
+        </fieldset>
 
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-        <button class="btn btn-primary btn-block" type="submit" id="f-submit">Submit application <span class="arr" aria-hidden="true">→</span></button>
+        <fieldset class="q" hidden>
+          <legend class="q-title">Can you work the summer?</legend>
+          <p class="q-sub">The season runs May to September, with some flexibility on start and end dates.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="season_availability" value="Full season"><span><b>Yes, the full season</b></span></label>
+            <label class="opt"><input type="radio" name="season_availability" value="Most of it"><span><b>Most of it</b><small>I'd need a flexible start or end</small></span></label>
+            <label class="opt"><input type="radio" name="season_availability" value="Not sure yet"><span><b>Not sure yet</b></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q" hidden>
+          <legend class="q-title">Where can we reach you?</legend>
+          <div class="q-fields">
+            <div class="field"><label for="f-name">First name</label><input class="inp" id="f-name" name="name" autocomplete="given-name"><span class="msg">Enter your first name.</span></div>
+            <div class="field"><label for="f-contact">Email or phone number</label><input class="inp" id="f-contact" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com or 250-555-0123"><span class="msg" id="contact-msg">Enter an email or phone number.</span></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="btn btn-primary btn-block" type="submit" id="f-submit">Submit application <span class="arr" aria-hidden="true">→</span></button>
+            <p class="fine">By submitting, you agree to be contacted by Redwing about this application.</p>
+          </div>
+        </fieldset>
+
+        <div class="q-nav"><button type="button" class="q-back" id="q-back" hidden>← Back</button><span class="q-count" id="q-count">1 of 4</span></div>
       </form>
 
       <div class="done" id="app-done" hidden tabindex="-1">
@@ -763,40 +876,55 @@ html { scroll-padding-top: 88px; }
 (function () {
   var form = document.getElementById('app-form'); if (!form) return;
   var done = document.getElementById('app-done'), err = document.getElementById('form-error'), btn = document.getElementById('f-submit');
-  function fieldOf(el) { return el.closest('.field'); }
-  function check(el) {
-    var ok;
-    if (el.type === 'radio') ok = !!form.querySelector('input[name="' + el.name + '"]:checked');
-    else if (el.type === 'checkbox') ok = el.checked;
-    else ok = el.value.trim() !== '' && el.checkValidity();
-    var f = fieldOf(el); if (f) f.classList.toggle('err', !ok);
-    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-    return ok;
+  var qs = Array.prototype.slice.call(form.querySelectorAll('.q'));
+  var back = document.getElementById('q-back'), count = document.getElementById('q-count'), bar = document.getElementById('apply-bar');
+  var cur = 0, timer;
+
+  // one question at a time; picking an option moves to the next
+  function show(i, focus) {
+    cur = i;
+    qs.forEach(function (q, k) { q.hidden = k !== i; q.classList.toggle('is-on', k === i); });
+    back.hidden = i === 0;
+    count.textContent = (i + 1) + ' of ' + qs.length;
+    if (bar) bar.style.width = ((i + 1) / qs.length * 100) + '%';
+    if (focus) { var t = qs[i].querySelector('input:checked') || qs[i].querySelector('input'); if (t) t.focus({ preventScroll: true }); }
   }
-  // contact rule: at least one of email or phone, and whatever is filled in must be valid
-  var cf = document.getElementById('f-contact'), cm = document.getElementById('contact-msg');
-  function checkContact() {
-    var em = form.email, ph = form.phone, e = em.value.trim(), p = ph.value.trim(), msg = '';
-    if (!e && !p) msg = 'Add an email or a phone number.';
-    else if (e && !em.checkValidity()) msg = 'That email address does not look right.';
-    else if (p && !ph.checkValidity()) msg = 'That phone number does not look right.';
-    cm.textContent = msg || 'Add an email or a phone number.';
-    cf.classList.toggle('err', !!msg);
-    em.setAttribute('aria-invalid', msg && (!e || !em.checkValidity()) ? 'true' : 'false');
-    ph.setAttribute('aria-invalid', msg && p && !ph.checkValidity() ? 'true' : 'false');
-    return !msg;
+  form.addEventListener('change', function (e) {
+    if (e.target.type !== 'radio') return;
+    var i = qs.indexOf(e.target.closest('.q'));
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (i === cur && i < qs.length - 1) show(i + 1, true); }, 280);
+  });
+  back.addEventListener('click', function () { clearTimeout(timer); if (cur > 0) show(cur - 1, true); });
+
+  // last step: first name + one box that takes an email or a phone number
+  var name = document.getElementById('f-name'), contact = document.getElementById('f-contact');
+  var em = document.getElementById('f-email'), ph = document.getElementById('f-phone');
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function parseContact() {
+    var v = contact.value.trim(); em.value = ''; ph.value = '';
+    if (!v) return 'Enter an email or phone number.';
+    if (v.indexOf('@') > -1) { if (!EMAIL.test(v)) return 'That email address does not look right.'; em.value = v; return ''; }
+    var digits = v.replace(/\D/g, '');
+    if (/[^0-9+()\-\s.]/.test(v) || digits.length < 10 || digits.length > 15) return 'That phone number does not look right.';
+    ph.value = v; return '';
   }
-  form.addEventListener('input', function (e) { if ((e.target.name === 'email' || e.target.name === 'phone') && cf.classList.contains('err')) checkContact(); });
-  form.addEventListener('change', function (e) { if (e.target.required || e.target.type === 'radio') { var f = fieldOf(e.target); if (f && f.classList.contains('err')) check(f.querySelector('[required]') || e.target); } });
-  // clear an error as soon as it is fixed while typing (not on blur, which would shift the layout mid-click)
-  form.addEventListener('input', function (e) { var f = fieldOf(e.target); if (e.target.required && f && f.classList.contains('err')) check(e.target); });
+  function mark(input, msg) {
+    var f = input.closest('.field'); f.classList.toggle('err', !!msg);
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg) f.querySelector('.msg').textContent = msg;
+  }
+  name.addEventListener('input', function () { if (name.closest('.field').classList.contains('err')) mark(name, name.value.trim() ? '' : 'Enter your first name.'); });
+  contact.addEventListener('input', function () { if (contact.closest('.field').classList.contains('err')) mark(contact, parseContact()); });
+  show(0, false);
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.hidden = true;
-    var first = null;
-    Array.prototype.forEach.call(form.querySelectorAll('[required]'), function (el) { if (!check(el) && !first) first = el; });
-    if (!checkContact() && !first) first = form.email.value.trim() ? form.email : (form.phone.value.trim() ? form.phone : form.email);
-    if (first) { first.focus(); return; }
+    var nMsg = name.value.trim() ? '' : 'Enter your first name.', cMsg = parseContact();
+    mark(name, nMsg); mark(contact, cMsg);
+    if (nMsg) { name.focus(); return; }
+    if (cMsg) { contact.focus(); return; }
     btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
     fetch(form.getAttribute('action') || '/', {
       method: 'POST',
